@@ -1,5 +1,5 @@
 # Secure Cloud Infrastructure & DevSecOps Platform
-**This is a personal lab used for personal learning and portfolio and has been torn down.**
+**This is a personal lab project. The infrastructure has been torn down to control costs, and the screenshots show it while it was running.**
 
 A hardened AWS "landing zone" built entirely with Terraform, running a containerized Flask application on EKS behind an Application Load Balancer, wrapped in AWS's native security tooling, and backed by a five stage security pipeline in GitHub Actions.
 
@@ -136,6 +136,12 @@ The CIS benchmark score of 36 percent reflects a real, unfiltered evaluation aga
 Every push to main runs five independent jobs in GitHub Actions.
 
 ![All five pipeline jobs passing](screenshots/ci-cd-pipeline-results.png)
+
+Update, December 2026: The Checkov result in this screenshot was misleading. The pipeline pointed to infrastructure, but the folder is named Infrastructure. GitHub's Linux runners treat those as different names, so Checkov skipped the missing folder and still passed.
+
+I corrected the path, and the first real scan found 29 issues. I have fixed 7 so far, including public access blocks and versioning on the log buckets, KMS key rotation, and EKS control plane logging. The other 22 are under review, so the Checkov job currently fails on purpose.
+
+These fixes are in code and checked by Checkov. I had already torn down the lab, so I have not redeployed them.
 
 | Job | What It Actually Checks |
 |---|---|
