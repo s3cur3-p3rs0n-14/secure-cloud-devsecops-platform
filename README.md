@@ -1,5 +1,5 @@
 # Secure Cloud Infrastructure & DevSecOps Platform
-**This is a personal lab used for personal learning and portfolio and has been torn down.**\
+**This is a personal lab used for personal learning and portfolio and has been torn down.**
 
 A hardened AWS "landing zone" built entirely with Terraform, running a containerized Flask application on EKS behind an Application Load Balancer, wrapped in AWS's native security tooling, and backed by a five stage security pipeline in GitHub Actions.
 
