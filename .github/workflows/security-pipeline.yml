@@ -35,7 +35,7 @@ jobs:
       - name: Run Checkov
         uses: bridgecrewio/checkov-action@master
         with:
-          directory: infrastructure
+          directory: Infrastructure
           framework: terraform
 
   semgrep-scan:
