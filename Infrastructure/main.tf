@@ -80,6 +80,7 @@ resource "aws_cloudtrail" "main" {
 }
 
 resource "aws_kms_key" "cloudtrail_key" {
+  enable_key_rotation     = true
   description             = "KMS key for encrypting CloudTrail logs"
   deletion_window_in_days = 7
 
@@ -523,4 +524,38 @@ resource "aws_cloudwatch_log_group" "waf_logs" {
 resource "aws_wafv2_web_acl_logging_configuration" "main" {
   log_destination_configs = [aws_cloudwatch_log_group.waf_logs.arn]
   resource_arn            = aws_wafv2_web_acl.main.arn
+}
+
+resource "aws_s3_bucket_public_access_block" "cloudtrail_logs" {
+  bucket                  = aws_s3_bucket.cloudtrail_logs.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_public_access_block" "config_logs" {
+  bucket                  = aws_s3_bucket.config_logs.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_versioning" "cloudtrail_logs" {
+  bucket = aws_s3_bucket.cloudtrail_logs.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "config_logs" {
+  bucket = aws_s3_bucket.config_logs.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_default_security_group" "eks_vpc" {
+  vpc_id = aws_vpc.eks_vpc.id
 }
